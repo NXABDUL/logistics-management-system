@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Logistics App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>🚚 Logistics</h2>
+
+        <ul>
+            <li onclick="showPage('dashboard')">Dashboard</li>
+            <li onclick="showPage('track')">Track Shipment</li>
+            <li onclick="showPage('manage')">Manage</li>
+        </ul>
+    </div>
+
+    <!-- MAIN AREA -->
+    <div class="main">
+
+        <!-- DASHBOARD -->
+        <section id="dashboard">
+
+    <h1>Dashboard</h1>
+
+    <div class="cards">
+
+        <div class="card">
+            <h2 id="total">0</h2>
+            <p>Total Shipments</p>
+        </div>
+
+        <div class="card">
+            <h2 id="pending">0</h2>
+            <p>Pending</p>
+        </div>
+
+        <div class="card">
+            <h2 id="inTransit">0</h2>
+            <p>In Transit</p>
+        </div>
+
+        <div class="card">
+            <h2 id="delivered">0</h2>
+            <p>Delivered</p>
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- TRACK -->
+        <section id="track" style="display:none;">
+            <h1>Track Shipment</h1>
+
+            <input id="trackInput" placeholder="Enter Tracking ID">
+            <button onclick="trackShipment()">Track</button>
+
+            <div id="result"></div>
+        </section>
+
+        <section id="manage" style="display:none;">
+    <h1>Manage Shipments</h1>
+
+    <input id="id" placeholder="ID">
+    <input id="customer" placeholder="Customer">
+    <input id="destination" placeholder="Destination">
+    <p id="editStatus"></p>
+
+    <button onclick="addShipment()">Add Shipment</button>
+
+    <select id="status">
+        <option>Pending</option>
+        <option>In Transit</option>
+        <option>Delivered</option>
+    </select>
+
+    <div id="msg"></div>
+    <div id="validationMsg"></div>
+
+    <h2>Shipment List</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>Status</th>
+                <th>Destination</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <input 
+    id="searchInput" 
+    placeholder="Search by ID or Customer..."
+    onkeyup="searchShipment()"
+/>
+
+
+        <tbody id="tableBody"></tbody>
+    </table>
+</section>
+
+    </div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
