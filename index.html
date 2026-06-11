@@ -10,9 +10,16 @@
 
 <div class="container">
 
+
+    <div class="mobile-header">
+    <button onclick="toggleMenu()">☰ Menu</button>
+</div>
+
     <!-- SIDEBAR -->
     <div class="sidebar">
-        <h2>🚚 Logistics</h2>
+
+      <h2>🚚 SwiftTrack Logistics</h2>  
+
 
         <ul>
             <li onclick="showPage('dashboard')">Dashboard</li>
@@ -31,27 +38,27 @@
 
     <div class="cards">
 
-        <div class="card">
-            <h2 id="total">0</h2>
-            <p>Total Shipments</p>
-        </div>
-
-        <div class="card">
-            <h2 id="pending">0</h2>
-            <p>Pending</p>
-        </div>
-
-        <div class="card">
-            <h2 id="inTransit">0</h2>
-            <p>In Transit</p>
-        </div>
-
-        <div class="card">
-            <h2 id="delivered">0</h2>
-            <p>Delivered</p>
-        </div>
-
+    <div class="card total">
+        <h2 id="total">0</h2>
+        <p>📦 Total Shipments</p>
     </div>
+
+    <div class="card pending">
+        <h2 id="pending">0</h2>
+        <p>⏳ Pending</p>
+    </div>
+
+    <div class="card transit">
+        <h2 id="inTransit">0</h2>
+        <p>🚚 In Transit</p>
+    </div>
+
+    <div class="card delivered">
+        <h2 id="delivered">0</h2>
+        <p>✅ Delivered</p>
+    </div>
+
+</div>
 
 </section>
 
@@ -70,21 +77,34 @@
 
     <input id="id" placeholder="ID">
     <input id="customer" placeholder="Customer">
+
+    <select id="status">
+        <option value="">Select Status</option>
+        <option value="Pending">Pending</option>
+        <option value="In Transit">In Transit</option>
+        <option value="Delivered">Delivered</option>
+    </select>
+
+    <input type="date" id="date">
+
     <input id="destination" placeholder="Destination">
+
     <p id="editStatus"></p>
 
     <button onclick="addShipment()">Add Shipment</button>
 
-    <select id="status">
-        <option>Pending</option>
-        <option>In Transit</option>
-        <option>Delivered</option>
-    </select>
-
     <div id="msg"></div>
     <div id="validationMsg"></div>
 
+    <input 
+        id="searchInput" 
+        placeholder="Search by ID or Customer..."
+        onkeyup="searchShipment()"
+    />
+
     <h2>Shipment List</h2>
+
+    <button onclick="exportData()">⬇ Export Shipments</button>
 
     <table>
         <thead>
@@ -92,25 +112,22 @@
                 <th>ID</th>
                 <th>Customer</th>
                 <th>Status</th>
+                <th>Date</th>
                 <th>Destination</th>
                 <th>Actions</th>
             </tr>
         </thead>
 
-        <input 
-    id="searchInput" 
-    placeholder="Search by ID or Customer..."
-    onkeyup="searchShipment()"
-/>
-
-
         <tbody id="tableBody"></tbody>
     </table>
 </section>
 
-    </div>
+</div>
 
 </div>
 <script src="script.js"></script>
+<footer class="footer">
+    <p>© 2026 SwiftTrack Logistics | Developed by Nx</p>
+</footer>
 </body>
 </html>
